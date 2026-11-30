@@ -330,6 +330,12 @@ encerradas), atualização automática a cada 5 s, conversa em balões com statu
 - **Rotas** — `GET /api/comercial/mapa` (crm.read) e `PUT /api/comercial/mapa/[ibge]` (crm.write, auditado). O assistente virtual conhece as duas.
 - **Código IBGE automático** — `services/entities.ts` preenche o código pelo município + UF ao criar e ao mudar o município (MA, PI e TO; `findIbgeCode` em `services/coverage.ts`, sem acento/caixa, com as grafias divergentes aprovadas). Seed das entidades existentes: `packages/db/prisma/seeds/fase15-ibge-entidades.sql` (idempotente; só preenche códigos vazios).
 
+## 6q. Sincronização de reserva pelo uso (Fase 16)
+
+- **Problema** — o agendador externo (GitHub Actions `sync-cron.yml`, a cada 20 min) não é garantido: a plataforma atrasa ou pula execuções em horas e, sem o segredo `CRON_SECRET` no repositório, todas falham. O Vercel Cron (plano Hobby) só roda 1x/dia (03:00 UTC), por isso a "última sincronização" ficava sempre em 00:0x.
+- **Solução** — `services/sync-keepalive.ts`: a rota `GET /api/financeiro/sync/overview` (chamada pelo cabeçalho a cada minuto por qualquer usuário com `sync.read`) verifica se há fonte vencida há mais de 20 min, se não há lote em andamento e se o último lote agendado tem mais de 20 min; se sim, toma um bloqueio por organização (tabela `rate_limits`, 1 disparo por 20 min) e roda `syncBatch` em segundo plano com `after()` do Next (orçamento 40 s, `maxDuration` 60). O lote usa `trigger: SCHEDULED`, então respeita circuito aberto e aparece na tela de sincronização como os demais.
+- **GitHub Actions** — o workflow passou a usar `APP_URL` do segredo, da variável ou da URL de produção, e falha com mensagem clara quando `CRON_SECRET` não está configurado. Continua útil para rodar mesmo sem ninguém usando o sistema; a reserva garante o intervalo enquanto há uso.
+
 ## 7. Mensageria e assinatura
 
 - `MessageAdapter` (WhatsApp Cloud API, SMTP). Sem credenciais configuradas → mensagem fica `MANUAL_PENDING`

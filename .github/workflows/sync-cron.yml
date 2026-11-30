@@ -1,8 +1,11 @@
 # Sincronização agendada (o Vercel Cron do plano Hobby roda no máximo 1x/dia; vercel.json fica como reserva):
 # chama o endpoint de sincronização a cada 20 minutos (cada chamada processa as fontes mais antigas
 # dentro de SYNC_BUDGET_MS) + integrações; verificações diárias e cobrança da plataforma às 09:00 UTC.
-# Segredos necessários no repositório: APP_URL (ex.: https://app.exemplo.com.br) e CRON_SECRET
-# (mesmo valor da variável CRON_SECRET do projeto na Vercel).
+# Segredo necessário no repositório (Settings → Secrets and variables → Actions): CRON_SECRET
+# (mesmo valor da variável CRON_SECRET do projeto na Vercel). APP_URL é opcional (segredo ou variável);
+# sem ele usa a URL de produção abaixo. Sem CRON_SECRET o job falha com mensagem clara.
+# Observação: a plataforma atrasa/pula agendamentos; o sistema tem uma sincronização de reserva
+# disparada pelo próprio uso (apps/web/src/server/services/sync-keepalive.ts).
 name: Sync cron
 
 on:
@@ -11,33 +14,47 @@ on:
     - cron: '0 9 * * *'
   workflow_dispatch:
 
+env:
+  APP_URL: ${{ secrets.APP_URL || vars.APP_URL || 'https://siowsystem.vercel.app' }}
+  CRON_SECRET: ${{ secrets.CRON_SECRET }}
+
 jobs:
   sync:
     if: github.event.schedule != '0 9 * * *'
     runs-on: ubuntu-latest
     steps:
+      - name: Conferir configuração
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Segredo CRON_SECRET não configurado no repositório (Settings → Secrets and variables → Actions). Use o mesmo valor da variável CRON_SECRET do projeto na Vercel."
+            exit 1
+          fi
+          echo "APP_URL=$APP_URL"
       - name: Sincronizar fontes de dados
         run: |
           curl --fail --silent --show-error --max-time 120 \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ secrets.APP_URL }}/api/cron/sync"
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/sync"
       - name: Integrações (webhooks pendentes e assinaturas)
         run: |
           curl --fail --silent --show-error --max-time 120 \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ secrets.APP_URL }}/api/cron/integracoes"
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/integracoes"
 
   daily:
     if: github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
+      - name: Conferir configuração
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::error::Segredo CRON_SECRET não configurado no repositório."; exit 1; fi
       - name: Verificações diárias
         run: |
           curl --fail --silent --show-error --max-time 120 \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ secrets.APP_URL }}/api/cron/daily"
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/daily"
       - name: Plataforma (faturas de assinatura e bloqueio suave)
         run: |
           curl --fail --silent --show-error --max-time 120 \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            "${{ secrets.APP_URL }}/api/cron/platform"
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/platform"
