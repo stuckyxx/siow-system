@@ -9,6 +9,7 @@ import {
   type ProviderContext,
 } from '../../types.js';
 import { parseIndexPage, parseInvoiceList } from './parser.js';
+import { assesiPortalToken, fetchApiDocument, fetchApiSnapshot, isAssesiApiDocument } from './api.js';
 
 /**
  * Provider do Portal do Cliente (HTML) — estratégia 2 da especificação:
@@ -30,6 +31,9 @@ export class AssesiPortalProvider implements BillingProvider {
     ctx: ProviderContext,
   ): Promise<BillingSnapshot> {
     const sourceUrl = input.url;
+    // Novo portal (assesi.com/portal/<token>): aplicação JS alimentada por uma API pública.
+    const token = assesiPortalToken(sourceUrl);
+    if (token) return fetchApiSnapshot(sourceUrl, token, ctx);
     const page = await httpRequest(sourceUrl, {
       timeoutMs: ctx.timeoutMs,
       userAgent: ctx.userAgent,
@@ -113,6 +117,7 @@ export class AssesiPortalProvider implements BillingProvider {
   }
 
   async fetchDocument(ref: DocumentRef, ctx: ProviderContext): Promise<FetchedFile> {
+    if (isAssesiApiDocument(ref)) return fetchApiDocument(ref, ctx);
     const isPost = ref.method === 'POST';
     const res = await httpRequest(ref.url, {
       method: ref.method,

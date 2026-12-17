@@ -221,6 +221,8 @@ export const DATA_SOURCE_PROVIDER_LABELS: Record<DataSourceProviderKey, string> 
 export const PORTAL_HOSTS: Record<string, 'ASSESI_PORTAL' | 'ADOIS_PORTAL'> = {
   'assesi.com.br': 'ASSESI_PORTAL',
   'www.assesi.com.br': 'ASSESI_PORTAL',
+  'assesi.com': 'ASSESI_PORTAL', // novo Portal do Cliente (dez/2026): https://assesi.com/portal/<token>
+  'www.assesi.com': 'ASSESI_PORTAL',
   'adoissolucoes.com': 'ADOIS_PORTAL',
   'www.adoissolucoes.com': 'ADOIS_PORTAL',
 };

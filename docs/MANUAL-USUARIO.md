@@ -21,7 +21,7 @@ Vigência, valores, aditivos, renovações e documentos. Alertas de vencimento a
 - **Ordens de serviço**: emissão, envio para assinatura eletrônica e acompanhamento.
 - **Certidões e alarmes**: validade das certidões e prazos de emissão.
 - **Agenda**: tarefas do dia, por responsável.
-- **Sincronização**: importa notas do Portal do Cliente; nunca apaga nem altera dados manuais; conflitos ficam para decisão.
+- **Sincronização**: importa notas do Portal do Cliente; nunca apaga nem altera dados manuais; conflitos ficam para decisão. Aceita tanto o link antigo (`assesi.com.br/adm_faturas/…`) quanto o novo (`assesi.com/portal/…`) e os links da Adois.
 
 ## Comercial
 Quadro (kanban) de oportunidades por etapa, propostas com itens do catálogo, metas, motivos de perda. Ganhar uma oportunidade pode formalizar o contrato sem duplicar.

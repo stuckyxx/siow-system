@@ -229,7 +229,7 @@ function EntityForm({ open, entity, onClose, onSaved }: { open: boolean; entity?
         <Field label="Código IBGE (7 dígitos)"><Input {...f('ibgeCode')} placeholder="2102002" maxLength={7} /></Field>
         <Field label="Segmento"><Select {...f('segment')}><option value="">—</option>{['PM', 'CM', 'PREVIDENCIA', 'CONSORCIO', 'DEFENSORIA', 'OUTRO'].map((x) => <option key={x} value={x}>{x}</option>)}</Select></Field>
         {partners && <Field label="Parceiro vinculado (comissões)" className="md:col-span-2"><Select {...f('partnerId')}><option value="">Nenhum</option>{partners.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></Field>}
-        <Field label={editing && detail?.dataSources[0] ? 'URL financeira atual (altere para cadastrar outra fonte)' : 'URL financeira (Portal do Cliente — Assesi ou Adois)'} className="w"><Input {...f('url')} placeholder="https://www.assesi.com.br/adm_faturas/index.php?e=…&t=1" /></Field>
+        <Field label={editing && detail?.dataSources[0] ? 'URL financeira atual (altere para cadastrar outra fonte)' : 'URL financeira (Portal do Cliente — Assesi ou Adois)'} className="w"><Input {...f('url')} placeholder="https://assesi.com/portal/… ou https://www.assesi.com.br/adm_faturas/index.php?e=…&t=1" /></Field>
         <Field label="Observações" className="md:col-span-2"><Textarea rows={2} {...f('notes')} /></Field>
         {editing && <label className="row small muted md:col-span-2" style={{ gap: 6 }}><input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Entidade ativa (desmarque quando o contrato terminar; ela passa a aparecer em "encerradas")</label>}
       </div>
@@ -291,7 +291,7 @@ function ImportDialog({ open, onClose, onDone }: { open: boolean; onClose: () =>
     <Dialog open={open} onClose={onClose} title="Importar entidade" wide>
       <p className="small muted" style={{ marginTop: 0 }}>Cole o <b>link web</b> do Portal do Cliente. Serve para link de entidade (Assesi ou Adois) e para link de parceiro da Adois (<code>t=2</code>), que cadastra uma entidade para cada município encontrado. Depois de cadastrar, o sistema já busca as notas pendentes, pagas e todas.</p>
       <form className="row" onSubmit={(e) => { e.preventDefault(); if (url.trim()) importLink.mutate(); }}>
-        <input placeholder="https://www.assesi.com.br/adm_faturas/index.php?e=…&t=1" value={url} onChange={(e) => setUrl(e.target.value)} style={{ flex: 1, minWidth: 260 }} aria-label="Link web" />
+        <input placeholder="https://assesi.com/portal/… ou https://www.assesi.com.br/adm_faturas/index.php?e=…&t=1" value={url} onChange={(e) => setUrl(e.target.value)} style={{ flex: 1, minWidth: 260 }} aria-label="Link web" />
         <Button type="submit" disabled={!url.trim() || importLink.isPending}>{importLink.isPending ? 'Lendo o portal…' : 'Importar'}</Button>
         <Button type="button" variant="secondary" disabled={!url.trim() || downloading} onClick={() => { setDownloading(true); downloadTemplate(url.trim()).catch((e) => setError(e instanceof ApiError ? e.message : 'Falha ao gerar a planilha')).finally(() => setDownloading(false)); }}>{downloading ? 'Gerando…' : '⬇ Baixar planilha do link'}</Button>
       </form>

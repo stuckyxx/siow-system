@@ -87,7 +87,7 @@ const portalUrl = z
   .string()
   .url()
   .max(500)
-  .refine((v) => providerForUrl(v) !== null, { message: 'URL deve ser https e de um portal conhecido (assesi.com.br ou adoissolucoes.com)' });
+  .refine((v) => providerForUrl(v) !== null, { message: 'URL deve ser https e de um portal conhecido (assesi.com, assesi.com.br ou adoissolucoes.com)' });
 
 export const createDataSourceSchema = z.object({
   /** Omitido = inferido pelo host da URL (Assesi ou Adois). */

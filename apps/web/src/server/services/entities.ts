@@ -272,7 +272,7 @@ export async function importBatch(ctx: Ctx, file: ImportFile) {
     const url = row.url.trim();
     const provider = providerForUrl(url);
     if (!provider) {
-      result.errors.push({ line: i + 2, error: 'url: portal não reconhecido (use https de assesi.com.br ou adoissolucoes.com)' });
+      result.errors.push({ line: i + 2, error: 'url: portal não reconhecido (use https de assesi.com, assesi.com.br ou adoissolucoes.com)' });
       continue;
     }
     if (isAdoisPartnerUrl(url)) {

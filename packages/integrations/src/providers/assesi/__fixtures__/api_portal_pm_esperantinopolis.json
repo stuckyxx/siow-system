@@ -1,0 +1,164 @@
+{
+ "organizacao": "Assesi Brasil",
+ "cliente": {
+  "nome": "Município de Esperantinópolis",
+  "cnpj": null,
+  "uf": "MA"
+ },
+ "contratos": [
+  {
+   "id": "a6356691-a560-4174-8869-bffea5e13d2d",
+   "numero_cont": "1602013",
+   "instituicao": "PREFEITURA MUNICIPAL DE ESPERANTINÓPOLIS",
+   "data_inicio": "2024-02-16",
+   "data_fim": "2024-12-16",
+   "valor": 1500,
+   "recibo_sem_pagamento": false
+  },
+  {
+   "id": "18b88cd4-33f8-4f3b-a101-449a385565d0",
+   "numero_cont": null,
+   "instituicao": "PREFEITURA MUNICIPAL DE ESPERANTINÓPOLIS",
+   "data_inicio": "2022-04-06",
+   "data_fim": "2023-04-06",
+   "valor": 2100,
+   "recibo_sem_pagamento": false
+  },
+  {
+   "id": "51dfeb33-595a-4dba-8dcc-d24bcb401041",
+   "numero_cont": "3101011/2025 1º Adt",
+   "instituicao": "PREFEITURA MUNICIPAL DE ESPERANTINÓPOLIS",
+   "data_inicio": "2025-01-31",
+   "data_fim": "2027-01-30",
+   "valor": 1488.5,
+   "recibo_sem_pagamento": false
+  },
+  {
+   "id": "f5dd085e-2386-4695-8a89-46847f60f8b6",
+   "numero_cont": null,
+   "instituicao": "PREFEITURA MUNICIPAL DE ESPERANTINÓPOLIS",
+   "data_inicio": "2023-04-01",
+   "data_fim": "2024-02-10",
+   "valor": 1400,
+   "recibo_sem_pagamento": false
+  }
+ ],
+ "notas": [
+  {
+   "id": "4fd5a636-a5ff-4cc7-b7f5-c3a8cba1a11b",
+   "numero": "25713",
+   "nfse_numero": null,
+   "competencia": "04",
+   "data_emissao": "2022-05-27",
+   "data_pagamento": "2022-06-21",
+   "valor": 2100,
+   "valor_creditado": 2100,
+   "status": "0",
+   "status_pagamento": null,
+   "contrato_id": "18b88cd4-33f8-4f3b-a101-449a385565d0",
+   "tem_pdf": true,
+   "tem_danfse": false
+  },
+  {
+   "id": "3af886d4-f532-43eb-810a-fcea7a2ca33f",
+   "numero": "50687",
+   "nfse_numero": null,
+   "competencia": "09",
+   "data_emissao": "2026-09-23",
+   "data_pagamento": "2026-10-01",
+   "valor": 1488.5,
+   "valor_creditado": 1417.05,
+   "status": "0",
+   "status_pagamento": null,
+   "contrato_id": "51dfeb33-595a-4dba-8dcc-d24bcb401041",
+   "tem_pdf": true,
+   "tem_danfse": false
+  },
+  {
+   "id": "b18dc362-6f6d-46f8-9013-3743097f5b1e",
+   "numero": "51172",
+   "nfse_numero": null,
+   "competencia": "10",
+   "data_emissao": "2026-10-21",
+   "data_pagamento": "2026-10-26",
+   "valor": 1488.5,
+   "valor_creditado": 1417.05,
+   "status": "0",
+   "status_pagamento": null,
+   "contrato_id": "51dfeb33-595a-4dba-8dcc-d24bcb401041",
+   "tem_pdf": true,
+   "tem_danfse": false
+  },
+  {
+   "id": "2cceefcf-c3ae-43d6-9dcc-540c4153529c",
+   "numero": "51689",
+   "nfse_numero": null,
+   "competencia": "11",
+   "data_emissao": "2026-11-24",
+   "data_pagamento": "2026-12-01",
+   "valor": 1488.5,
+   "valor_creditado": 1417.05,
+   "status": "0",
+   "status_pagamento": null,
+   "contrato_id": "51dfeb33-595a-4dba-8dcc-d24bcb401041",
+   "tem_pdf": true,
+   "tem_danfse": false
+  },
+  {
+   "id": "e71b9cad-8d01-4199-b513-e32be4efcbb2",
+   "numero": "243",
+   "nfse_numero": "243",
+   "competencia": "12",
+   "data_emissao": "2026-12-16",
+   "data_pagamento": null,
+   "valor": 1488.5,
+   "valor_creditado": 1417.05,
+   "status": null,
+   "status_pagamento": null,
+   "contrato_id": "51dfeb33-595a-4dba-8dcc-d24bcb401041",
+   "tem_pdf": false,
+   "tem_danfse": true
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "numero": "99999",
+   "nfse_numero": null,
+   "competencia": "12",
+   "data_emissao": "2026-01-10",
+   "data_pagamento": null,
+   "valor": 1488.5,
+   "valor_creditado": 1417.05,
+   "status": null,
+   "status_pagamento": null,
+   "contrato_id": "51dfeb33-595a-4dba-8dcc-d24bcb401041",
+   "tem_pdf": false,
+   "tem_danfse": false
+  }
+ ],
+ "certidoes": [
+  {
+   "id": "efe0e179-9779-4659-b0f1-1e98198bb27b",
+   "orgao": "",
+   "data_emissao": "2026-12-07",
+   "data_validade": "2027-03-07",
+   "tipo": "Certidão Negativa de Débitos Municipais",
+   "nome_reduzido": "Municipal"
+  },
+  {
+   "id": "2784768f-8dcc-41be-9fa3-bd4593b3bbbc",
+   "orgao": "",
+   "data_emissao": "2026-08-14",
+   "data_validade": "2027-02-10",
+   "tipo": "Certidão Neg. Federal da União Dívida Ativa",
+   "nome_reduzido": "União"
+  },
+  {
+   "id": "bef924e6-4fb0-4d1c-8112-15af9bb18290",
+   "orgao": "",
+   "data_emissao": "2026-11-10",
+   "data_validade": "2027-02-08",
+   "tipo": "Certidão Negativa de Débitos Municipais",
+   "nome_reduzido": "Municipal"
+  }
+ ]
+}
